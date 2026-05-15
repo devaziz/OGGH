@@ -4,6 +4,13 @@ import { motion } from 'framer-motion';
 import { Quote } from 'lucide-react';
 import type { ManifestoCard } from '@/lib/panel/types';
 
+function fontSizeForLength(n: number): string {
+  if (n <= 30) return 'text-3xl leading-[1.15] md:text-4xl';
+  if (n <= 80) return 'text-2xl leading-snug md:text-3xl';
+  if (n <= 160) return 'text-xl leading-snug md:text-2xl';
+  return 'text-base leading-relaxed md:text-lg';
+}
+
 function relativeDate(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime();
   const sec = Math.floor(diff / 1000);
@@ -39,7 +46,9 @@ export function ManifestoWall({ cards }: { cards: ManifestoCard[] }) {
             aria-hidden
             strokeWidth={2.2}
           />
-          <blockquote className="mt-3 font-display text-lg leading-snug text-ink md:text-xl">
+          <blockquote
+            className={`mt-3 font-display text-ink ${fontSizeForLength(card.text.length)}`}
+          >
             “{card.text}”
           </blockquote>
           <footer className="mt-5 flex items-center justify-between text-xs uppercase tracking-wider text-muted">
