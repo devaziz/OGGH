@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
 import Link from 'next/link';
@@ -42,6 +42,14 @@ export function SurveyShell({
   const [answers, setAnswers] = useState<AnswerMap>({});
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState<string | null>(null);
+
+  // submit() useCallback memoize edilmiş goNext üzerinden çağrıldığı için
+  // stale closure tutar. answers'i ref'te güncel tutuyoruz ki gönderim
+  // her zaman son state'i okusun.
+  const answersRef = useRef<AnswerMap>(answers);
+  useEffect(() => {
+    answersRef.current = answers;
+  }, [answers]);
 
   useEffect(() => {
     try {
@@ -116,7 +124,7 @@ export function SurveyShell({
     setStatus('submitting');
     setError(null);
     try {
-      const { il, guvenlikSkor, ...rest } = answers as {
+      const { il, guvenlikSkor, ...rest } = answersRef.current as {
         il?: string;
         guvenlikSkor?: number;
         [k: string]: unknown;
