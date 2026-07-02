@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ShieldCheck } from 'lucide-react';
+import { ShieldCheck, FileText } from 'lucide-react';
 import { useAnimatedNumber } from '@/lib/hooks/useAnimatedNumber';
 
 type Props = {
@@ -59,6 +59,22 @@ export function HeroMetric({ total, toplamIl, liseCount, uniCount }: Props) {
           toplulaştırılmış cevaplarını gösterir. Bireysel kayıtlar görünmez — yalnızca
           ortalamalar, dağılımlar ve manifesto cümleleri.
         </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.18 }}
+          className="mt-6"
+        >
+          <a
+            href="/panel/rapor"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="focus-ring inline-flex items-center gap-2 rounded-full border border-border bg-bg/60 px-5 py-2.5 text-sm font-semibold text-trust hover:bg-accent-soft/30 hover:text-accent shadow-soft transition-all"
+          >
+            <FileText size={16} aria-hidden /> PDF Raporu İndir
+          </a>
+        </motion.div>
 
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-4">
           <Tile big value={totalAnim} label="Toplam ses" />
